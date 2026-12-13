@@ -17,6 +17,7 @@ type RuleProvider struct {
 	Name     string
 	Type     string
 	Behavior string
+	Format   string
 	URL      string
 	Path     string
 	Interval int
@@ -316,7 +317,7 @@ func resolveACL4Rules(preset *acl4Preset, groups map[string]string) ([]string, [
 			providerCount++
 			name := fmt.Sprintf("acl4ssr-%02d", providerCount)
 			providers = append(providers, RuleProvider{
-				Name: name, Type: "http", Behavior: "classical", URL: rule.URL,
+				Name: name, Type: "http", Behavior: "classical", Format: "text", URL: rule.URL,
 				Path: "./rules/acl4ssr/" + name + ".yaml", Interval: 86400,
 			})
 			lines = append(lines, "RULE-SET,"+name+","+target)
@@ -334,8 +335,8 @@ func ruleProviderMap(providers []RuleProvider) map[string]any {
 	out := make(map[string]any, len(providers))
 	for _, provider := range providers {
 		out[provider.Name] = map[string]any{
-			"type": provider.Type, "behavior": provider.Behavior, "url": provider.URL,
-			"path": provider.Path, "interval": provider.Interval,
+			"type": provider.Type, "behavior": provider.Behavior, "format": provider.Format,
+			"url": provider.URL, "path": provider.Path, "interval": provider.Interval,
 		}
 	}
 	return out

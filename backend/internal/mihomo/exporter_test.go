@@ -265,8 +265,11 @@ func TestACL4SSRGeneration(t *testing.T) {
 		RuleProviders map[string]map[string]any `yaml:"rule-providers"`
 	}
 	require.NoError(t, yaml.Unmarshal(result.YAML, &doc))
-	require.NotEmpty(t, doc.RuleProviders)
-	require.Equal(t, "classical", doc.RuleProviders["acl4ssr-01"]["behavior"])
+	require.Contains(t, doc.RuleProviders, "acl4ssr-01")
+	for name, provider := range doc.RuleProviders {
+		require.Equal(t, "classical", provider["behavior"], name)
+		require.Equal(t, "text", provider["format"], name)
+	}
 
 	selectIndex := -1
 	for i := range parsed.Groups {
